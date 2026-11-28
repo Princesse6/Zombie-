@@ -2,6 +2,10 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dernier rempart</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14181c">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#14181c;--fg:#e8efe2;--z:#7fae5a;--blood:#c0392b;--amber:#f2b84b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS",Verdana,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -259,4 +263,5 @@ function draw(){
 }
 function loop(n){const dt=Math.min((n-last)/1000,.05);last=n;if(state==='play')update(dt);draw();requestAnimationFrame(loop)}
 requestAnimationFrame(n=>{last=n;loop(n)});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
